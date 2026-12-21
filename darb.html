@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دَرْب | DARB</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ivory: #F9F5F0;
+      --beige: #EDE3D7;
+      --brown-light: #A68A73;
+      --brown-dark: #5C4033;
+      --text-color: #3E2C23;
+      --success: #6B8E23;
+      --white: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background-color: #e6dfd5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: var(--text-color);
+    }
+
+    .app-frame {
+      width: 100%;
+      max-width: 400px;
+      height: 100vh;
+      max-height: 820px;
+      background-color: var(--ivory);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 10px 30px rgba(92, 64, 51, 0.15);
+      overflow: hidden;
+      border-radius: 20px;
+    }
+
+    .content-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 16px 85px;
+    }
+
+    .center-screen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 85%;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      font-size: 64px;
+      margin-bottom: 5px;
+    }
+
+    h1 {
+      color: var(--brown-dark);
+      font-size: 28px;
+      font-weight: 800;
+    }
+
+    h2 {
+      color: var(--brown-dark);
+      font-size: 21px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    h3 {
+      color: var(--brown-dark);
+      font-size: 16px;
+      margin: 14px 0 6px;
+    }
+
+    .subtitle {
+      color: var(--brown-light);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .btn {
+      background-color: var(--brown-dark);
+      color: var(--white);
+      border: none;
+      padding: 13px 20px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      transition: 0.2s;
+      margin-top: 8px;
+    }
+
+    .btn:hover { opacity: 0.92; }
+    .btn-secondary { background-color: var(--brown-light); }
+    .btn-success { background-color: var(--success); }
+
+    .btn-text {
+      background: transparent;
+      color: var(--brown-dark);
+      border: none;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .back-btn {
+      background: var(--beige);
+      border: none;
+      color: var(--brown-dark);
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      margin: 6px 0 12px;
+      border: 1.5px solid #d9cbb8;
+      border-radius: 10px;
+      background: var(--white);
+      color: var(--text-color);
+      font-size: 14px;
+    }
+
+    label {
+      display: block;
+      text-align: right;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--brown-dark);
+      margin-top: 4px;
+    }
+
+    .hero-card {
+      background-color: var(--brown-dark);
+      color: var(--white);
+      padding: 18px;
+      border-radius: 16px;
+      margin: 14px 0;
+    }
+
+    .hero-card p { color: var(--beige); font-size: 13px; }
+
+    .progress-bg {
+      background-color: var(--brown-light);
+      height: 8px;
+      border-radius: 8px;
+      margin: 10px 0;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      background-color: var(--beige);
+      height: 100%;
+      transition: width 0.3s;
+    }
+
+    .card {
+      background-color: var(--white);
+      padding: 14px;
+      border-radius: 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(92, 64, 51, 0.06);
+      transition: transform 0.15s;
+    }
+
+    .card:hover { transform: translateY(-2px); }
+    .card.beige { background-color: var(--beige); }
+    .card-icon { font-size: 24px; }
+    .card-body strong { display: block; font-size: 14px; color: var(--text-color); }
+    .card-body small { color: var(--brown-light); font-size: 12px; }
+
+    .box {
+      background: var(--white);
+      padding: 16px;
+      border-radius: 14px;
+      margin: 10px 0;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .box.beige { background: var(--beige); }
+
+    .radio-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--white);
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin: 6px 0;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .radio-option input { width: auto; margin: 0; }
+
+    .badges-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      background: var(--beige);
+      color: var(--brown-dark);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .bottom-nav {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 68px;
+      background: var(--white);
+      border-top: 1px solid var(--beige);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+    }
+
+    .hidden { display: none !important; }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: var(--brown-light);
+      cursor: pointer;
+      font-size: 18px;
+      padding: 6px 10px;
+      border-radius: 12px;
+    }
+
+    .nav-btn small { font-size: 11px; font-weight: 600; }
+    .nav-btn.active { background: var(--beige); color: var(--brown-dark); }
+
+    .toast {
+      position: absolute;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--brown-dark);
+      color: var(--white);
+      padding: 10px 18px;
+      border-radius: 25px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+      white-space: nowrap;
+      z-index: 100;
+    }
+
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="app-frame">
+    <main id="app-content" class="content-area"></main>
+
+    <nav id="bottom-nav" class="bottom-nav hidden">
+      <button class="nav-btn active" onclick="goToMain(0)">
+        <span>🏠</span>
+        <small>الرئيسية</small>
+      </button>
+      <button class="nav-btn" onclick="goToMain(1)">
+        <span>📖</span>
+        <small>تعلّمي</small>
+      </button>
+      <button class="nav-btn" onclick="goToMain(2)">
+        <span>📊</span>
+        <small>ميزانيتي</small>
+      </button>
+      <button class="nav-btn" onclick="goToMain(3)">
+        <span>🏆</span>
+        <small>التحديات</small>
+      </button>
+      <button class="nav-btn" onclick="goToMain(4)">
+        <span>👤</span>
+        <small>حسابي</small>
+      </button>
+    </nav>
+
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <script>
+    const userData = {
+      name: "سارة",
+      goal: "أريد تعلم الادخار والاستثمار",
+      points: 120,
+      completedLessons: [],
+      completedChallenges: [],
+      badges: ["شارة البداية 🌟"]
+    };
+
+    const content = document.getElementById("app-content");
+    const bottomNav = document.getElementById("bottom-nav");
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2500);
+    }
+
+    function setActiveNav(index) {
+      const btns = document.querySelectorAll(".nav-btn");
+      btns.forEach((b, i) => b.classList.toggle("active", i === index));
+    }
+
+    function showWelcome() {
+      bottomNav.classList.add("hidden");
+      content.innerHTML = `
+        <div class="center-screen">
+          <div class="logo-icon">🌿</div>
+          <h1>دَرْب | DARB</h1>
+          <p class="subtitle"><em>«خطوتك اليوم، استقلالك بكرة»</em></p>
+          <div style="height: 20px;"></div>
+          <h2>أهلًا بكِ في دَرْب</h2>
+          <p class="subtitle">رحلتك نحو فهم المال، وإدارة دخلك، وبناء مستقبلك تبدأ من هنا.</p>
+          <div style="height: 24px;"></div>
+          <button class="btn" onclick="showSignup()">ابدئي رحلتك</button>
+          <button class="btn-text" onclick="goToMain(0)">لدي حساب بالفعل</button>
+        </div>
+      `;
+    }
+
+    function showSignup() {
+      bottomNav.classList.add("hidden");
+      content.innerHTML = `
+        <h2>لنبدأ بالتعرّف عليكِ</h2>
+        <p class="subtitle" style="margin-bottom: 14px;">صمّمنا رحلتك المالية لتناسب أهدافك</p>
+        <label>الاسم</label>
+        <input id="signup-name" type="text" placeholder="أدخلي اسمك">
+        <label>البريد الإلكتروني</label>
+        <input type="email" placeholder="example@email.com">
+        <label>كلمة المرور</label>
+        <input type="password" placeholder="••••••••">
+        <label>هدفك من التطبيق</label>
+        <select id="signup-goal">
+          <option>أريد تعلم إدارة أموالي</option>
+          <option>أريد تنظيم مصروفي ودخلي</option>
+          <option selected>أريد تعلم الادخار والاستثمار</option>
+          <option>أريد تطوير مشروعي الخاص</option>
+          <option>أريد بناء ثقافتي الاقتصادية</option>
+        </select>
+        <button class="btn" onclick="handleSignup()">إنشاء حساب</button>
+      `;
+    }
+
+    function handleSignup() {
+      const nameVal = document.getElementById("signup-name").value.trim();
+      if (nameVal) userData.name = nameVal;
+      userData.goal = document.getElementById("signup-goal").value;
+      showToast(`أهلًا بكِ يا ${userData.name}! تم إنشاء حسابك بنجاح`);
+      goToMain(0);
+    }
+
+    function renderHome() {
+      const progress = Math.min(100, Math.round((userData.completedLessons.length / 5) * 100));
+      content.innerHTML = `
+        <h2>صباح الخير، ${userData.name} ✨</h2>
+        <p class="subtitle">كل يوم تتعلمين فيه شيئًا جديدًا، تقتربين أكثر من أهدافك.</p>
+
+        <div class="hero-card">
+          <p>رحلتي التعليمية</p>
+          <div style="font-size: 20px; font-weight: 800;">إنجازك الحالي: ${progress}%</div>
+          <div class="progress-bg">
+            <div class="progress-fill" style="width: ${progress}%"></div>
+          </div>
+          <p>رصيدك من النقاط: ${userData.points} نقطة</p>
+        </div>
+
+        <div class="card" onclick="showLesson('كيف تبدئين الادخار؟')">
+          <div class="card-icon">📖</div>
+          <div class="card-body">
+            <strong>درس اليوم: كيف تبدئين الادخار؟</strong>
+            <small>تخصيص مبلغ محدد عند استلام الدخل</small>
+          </div>
+        </div>
+
+        <div class="card" onclick="goToMain(3)">
+          <div class="card-icon">⭐</div>
+          <div class="card-body">
+            <strong>تحدي اليوم</strong>
+            <small>ادخري 10 ريالات اليوم واكسبي 30 نقطة</small>
+          </div>
+        </div>
+
+        <div class="card beige" onclick="showSimulation()">
+          <div class="card-icon">👛</div>
+          <div class="card-body">
+            <strong>محاكاة الحياة المالية</strong>
+            <small>جرّبي إدارة راتب افتراضي واتخذي قراراتك</small>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderLearn() {
+      const courses = [
+        { cat: "إدارة المال", lessons: ["ما معنى الإدارة المالية؟", "كيف أتعامل مع دخلي؟", "كيف أضع ميزانية شهرية؟"] },
+        { cat: "الادخار", lessons: ["كيف تبدئين الادخار؟", "كيف أحدد هدفي؟", "كيف أبني صندوق الطوارئ؟"] },
+        { cat: "الاستثمار", lessons: ["ما معنى الاستثمار؟", "الفرق بين الادخار والاستثمار", "المخاطر والعوائد"] },
+        { cat: "ريادة الأعمال", lessons: ["كيف أبدأ مشروعي؟", "كيف أحدد تكلفة المنتج؟", "كيف أحسب الأرباح؟"] },
+        { cat: "الاقتصاد", lessons: ["العرض والطلب", "التضخم", "القوة الشرائية"] }
+      ];
+
+      let html = `
+        <h2>المعرفة المالية تبدأ من هنا</h2>
+        <p class="subtitle">اختاري موضوعًا، وتعلمي خطوة جديدة كل يوم.</p>
+      `;
+
+      courses.forEach(c => {
+        html += `<h3>${c.cat}</h3>`;
+        c.lessons.forEach(l => {
+          const done = userData.completedLessons.includes(l);
+          html += `
+            <div class="card" onclick="showLesson('${l}')">
+              <div class="card-icon">${done ? "✅" : "▶️"}</div>
+              <div class="card-body"><strong>${l}</strong></div>
+            </div>
+          `;
+        });
+      });
+
+      content.innerHTML = html;
+    }
+
+    function showLesson(title) {
+      bottomNav.classList.add("hidden");
+      content.innerHTML = `
+        <button class="back-btn" onclick="goToMain(1)">→ عودة</button>
+        <h2>${title}</h2>
+        <div class="box">
+          الادخار هو تخصيص جزء من المال وعدم إنفاقه، بهدف استخدامه في المستقبل. ليس من الضروري أن تبدئي بمبلغ كبير، بل الأهم هو الاستمرار.
+          <br><br>
+          <strong>مثال:</strong> إذا كان دخلك الشهري 2000 ريال وادخرتِ 10%:<br>
+          • المبلغ المدخر: 200 ريال<br>
+          • المبلغ المتبقي: 1800 ريال
+        </div>
+        <h3>اختبري فهمك:</h3>
+        <p style="font-size: 14px; margin-bottom: 6px;">ما أفضل طريقة لبناء عادة الادخار؟</p>
+        <label class="radio-option"><input type="radio" name="q" value="a"> أ) ادخار ما يتبقى دون تخطيط</label>
+        <label class="radio-option"><input type="radio" name="q" value="b"> ب) تخصيص مبلغ محدد عند استلام الدخل</label>
+        <label class="radio-option"><input type="radio" name="q" value="c"> ج) إنفاق الدخل كاملًا</label>
+        <button class="btn" onclick="checkQuiz('${title}')">تحققي من الإجابة</button>
+        <p id="quiz-res" style="margin-top: 10px; font-weight: 700;"></p>
+      `;
+    }
+
+    function checkQuiz(title) {
+      const selected = document.querySelector('input[name="q"]:checked');
+      const res = document.getElementById("quiz-res");
+      if (selected && selected.value === "b") {
+        res.style.color = "var(--success)";
+        res.textContent = "إجابة صحيحة! أحسنتِ 🎉 (+20 نقطة)";
+        if (!userData.completedLessons.includes(title)) {
+          userData.completedLessons.push(title);
+          userData.points += 20;
+          if (!userData.badges.includes("خبيرة الادخار 💰")) {
+            userData.badges.push("خبيرة الادخار 💰");
+          }
+        }
+      } else {
+        res.style.color = "#c0392b";
+        res.textContent = "حاولي مرة أخرى: القاعدة الذهبية هي الادخار أولًا.";
+      }
+    }
+
+    function renderBudget() {
+      content.innerHTML = `
+        <h2>أموالك تستحق تخطيطًا أفضل</h2>
+        <label>الدخل الشهري (ريال)</label>
+        <input id="inc" type="number" value="3000">
+        <label>المصروفات الأساسية (ريال)</label>
+        <input id="basic" type="number" value="1200">
+        <label>المصروفات الشخصية (ريال)</label>
+        <input id="personal" type="number" value="600">
+        <label>المبلغ الذي ترغبين في ادخاره</label>
+        <input id="sav" type="number" value="500">
+        <button class="btn" onclick="calcBudget()">احسبي ميزانيتي</button>
+        <div id="budget-summary"></div>
+      `;
+    }
+
+    function calcBudget() {
+      const inc = parseFloat(document.getElementById("inc").value) || 0;
+      const exp = (parseFloat(document.getElementById("basic").value) || 0) + (parseFloat(document.getElementById("personal").value) || 0);
+      const sav = parseFloat(document.getElementById("sav").value) || 0;
+      const rem = inc - exp - sav;
+      const pct = inc > 0 ? ((sav / inc) * 100).toFixed(1) : 0;
+
+      if (!userData.badges.includes("منظمة المال 📊")) {
+        userData.badges.push("منظمة المال 📊");
+      }
+
+      const advice = rem >= 0
+        ? "أحسنتِ! لديكِ مبلغ متبقٍ يمكنكِ إضافته لمدخراتك."
+        : "تنبيه: مصروفاتك تتجاوز دخلك، راجعي المصروفات الشخصية.";
+
+      document.getElementById("budget-summary").innerHTML = `
+        <div class="box beige" style="margin-top: 14px;">
+          <strong style="color: var(--brown-dark); font-size: 16px;">الملخص المالي</strong><br>
+          إجمالي الدخل: ${inc} ريال<br>
+          إجمالي المصروفات: ${exp} ريال<br>
+          الادخار: ${sav} ريال (${pct}%)<br>
+          <strong>المتبقي: ${rem} ريال</strong><br>
+          <em style="font-size: 13px;">${advice}</em>
+        </div>
+      `;
+    }
+
+    let simBalance = 4000;
+    function showSimulation() {
+      simBalance = 4000;
+      bottomNav.classList.add("hidden");
+      content.innerHTML = `
+        <button class="back-btn" onclick="goToMain(0)">→ عودة</button>
+        <h2>محاكاة الحياة المالية</h2>
+        <div class="box beige">
+          <strong id="sim-bal" style="font-size: 18px; color: var(--brown-dark);">رصيدك الافتراضي الحالي: ${simBalance} ريال</strong>
+          <p id="sim-log" style="margin-top: 6px;">اتخذي قرارك الأول:</p>
+        </div>
+        <button class="btn btn-secondary" onclick="decideSim(1500, 'قرار حكيم: الالتزامات الأساسية أولوية دائمًا.')">1. دفع التزامات أساسية (-1500 ريال)</button>
+        <button class="btn btn-success" onclick="decideSim(800, 'رائع! حميتِ نفسك من المفاجآت المالية.')">2. ادخار لصندوق الطوارئ (-800 ريال)</button>
+        <button class="btn" style="background: #8D6E63;" onclick="decideSim(1200, 'انتبهي: التسوق العشوائي يقلل قدرتك على الادخار.')">3. تسوق غير مخطط له (-1200 ريال)</button>
+      `;
+    }
+
+    function decideSim(cost, msg) {
+      simBalance -= cost;
+      document.getElementById("sim-bal").textContent = `رصيدك الافتراضي الحالي: ${simBalance} ريال`;
+      document.getElementById("sim-log").textContent = msg;
+    }
+
+    function renderChallenges() {
+      const list = [
+        "سجلي جميع مصروفاتك اليوم",
+        "حددي شيئًا يمكنك تقليل الإنفاق عليه",
+        "ادخري 10 ريالات اليوم",
+        "حددي هدفًا ماليًا تريدين الوصول إليه",
+        "قارني بين سعر منتجين قبل الشراء"
+      ];
+
+      let html = `
+        <h2>تحديات صغيرة، تغييرات كبيرة</h2>
+        <p class="subtitle" style="margin-bottom: 10px;">أكملي التحديات اليومية واكسبي نقاطًا وشارات.</p>
+      `;
+
+      list.forEach((ch, idx) => {
+        const done = userData.completedChallenges.includes(ch);
+        html += `
+          <div class="card" onclick="toggleChallenge('${ch}')">
+            <div class="card-icon">${done ? "☑️" : "⬜"}</div>
+            <div class="card-body">
+              <strong>تحدي اليوم ${idx + 1}</strong>
+              <small>${ch}</small>
+            </div>
+          </div>
+        `;
+      });
+
+      content.innerHTML = html;
+    }
+
+    function toggleChallenge(ch) {
+      if (!userData.completedChallenges.includes(ch)) {
+        userData.completedChallenges.push(ch);
+        userData.points += 30;
+        showToast("أحسنتِ! أكملتِ التحدي وكسبتِ 30 نقطة 🎉");
+        if (userData.completedChallenges.length === 5) {
+          userData.badges.push("المثابرة 🏆");
+        }
+        renderChallenges();
+      }
+    }
+
+    function renderProfile() {
+      const badgesHtml = userData.badges.map(b => `<span class="chip">${b}</span>`).join("");
+      content.innerHTML = `
+        <h2>ملفي الشخصي</h2>
+        <div class="box" style="text-align: center;">
+          <div style="font-size: 48px;">👩🏻</div>
+          <strong style="font-size: 19px; color: var(--brown-dark);">${userData.name}</strong>
+          <p class="subtitle">هدفي: ${userData.goal}</p>
+          <hr style="border: none; border-top: 1px solid var(--beige); margin: 12px 0;">
+          <p><strong>إجمالي النقاط: ${userData.points} نقطة</strong></p>
+          <p>الدروس المكتملة: ${userData.completedLessons.length}</p>
+          <p>التحديات المكتملة: ${userData.completedChallenges.length}</p>
+        </div>
+        <h3>إنجازاتي وشاراتي 🏆</h3>
+        <div class="badges-wrap">${badgesHtml}</div>
+      `;
+    }
+
+    function goToMain(index) {
+      bottomNav.classList.remove("hidden");
+      setActiveNav(index);
+      if (index === 0) renderHome();
+      else if (index === 1) renderLearn();
+      else if (index === 2) renderBudget();
+      else if (index === 3) renderChallenges();
+      else if (index === 4) renderProfile();
+    }
+
+    showWelcome();
+  </script>
+</body>
+</html>
